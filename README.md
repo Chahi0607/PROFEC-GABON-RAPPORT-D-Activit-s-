@@ -4,7 +4,9 @@ Tableau de bord **Looker Studio** qui mesure l'activité du site vitrine de Prof
 
 Le tableau de bord est la dernière brique d'une chaîne de données complète, construite de la collecte jusqu'à la visualisation, dans le respect du consentement des visiteurs.
 
-![Vue d'ensemble du rapport](docs/images/vue-ensemble.png)
+![Maquette de la page Vue d'ensemble](docs/images/page1-vue-ensemble.png)
+
+> Les visuels de ce README sont la **maquette** du rapport, réalisée avant sa construction dans Looker Studio. Les chiffres affichés sont des **données d'exemple** : ils ne reflètent pas l'activité réelle de Profec Gabon.
 
 ---
 
@@ -13,7 +15,7 @@ Le tableau de bord est la dernière brique d'une chaîne de données complète, 
 - [Contexte](#contexte)
 - [Architecture de la chaîne de données](#architecture-de-la-chaîne-de-données)
 - [Sources de données](#sources-de-données)
-- [Le rapport en 3 pages](#le-rapport-en-3-pages)
+- [Le rapport en 3 pages (maquette)](#le-rapport-en-3-pages-maquette)
 - [Indicateurs et champs calculés](#indicateurs-et-champs-calculés)
 - [Qualité des données](#qualité-des-données)
 - [Conformité et protection des données](#conformité-et-protection-des-données)
@@ -67,39 +69,53 @@ Le rapport s'appuie sur **4 sources**, une par vue SQL.
 
 Aucune de ces sources ne contient de donnée nominative : ni nom, ni e-mail, ni contenu des messages.
 
-## Le rapport en 3 pages
+## Le rapport en 3 pages (maquette)
+
+La maquette a servi de cahier des charges visuel : pour chaque graphique, une étiquette indique la source et les champs utilisés (par exemple `visites-profec · Provenance × Visites`), ce qui a guidé la construction dans Looker Studio.
+
+**Commun à toutes les pages**
+
+- Un en-tête sombre avec le nom de la page, un sélecteur de période et le filtre « Sans visites éclair », activé par défaut.
+- Un menu d'onglets pour passer d'une page à l'autre.
+- Des cartes d'indicateurs qui affichent l'évolution par rapport au mois précédent.
+- Les couleurs de Profec : bleu `#2290D0`, rouge `#D11F3B`, texte `#1F2937`, fond `#F4F5F7`, police Montserrat.
+- Un envoi automatique du rapport par e-mail à la direction.
 
 ### 1. Vue d'ensemble
 
-La page que la direction consulte en premier.
+La page que la direction consulte en premier : en un coup d'œil, le site rapporte-t-il des contacts ?
 
-- **Indicateurs clés** : visites, visiteurs, prises de contact, devis envoyés, taux de contact.
-- **Visites par jour** : courbe d'évolution sur la période choisie.
-- **D'où viennent les visiteurs** : répartition par provenance (accès direct, moteurs de recherche, réseaux sociaux, campagnes).
-- **Appareils** : part du mobile, de l'ordinateur et de la tablette.
+- **Indicateurs clés** : prises de contact, visites, visiteurs, devis envoyés, taux de contact.
+- **Visites par jour** : courbe sur la période choisie.
+- **D'où viennent les visiteurs** : Google, accès direct, Facebook, WhatsApp, Instagram…
+- **Appareils** : mobile, ordinateur ou tablette, avec la part de nouveaux visiteurs et le nombre de pages par visite.
 
 ### 2. Contacts et devis
 
-La page commerciale : ce que le site rapporte.
+![Maquette de la page Contacts et devis](docs/images/page2-contacts-devis.png)
 
-- Détail des prises de contact : appels, e-mails, messages et devis.
-- Demandes de devis **par service** (climatisation, chambres froides, maintenance…) et **par type de client** (particulier ou professionnel).
-- Tableau des **dernières demandes de devis** : date, service, type de client, lieu.
+La page commerciale : ce que le site rapporte, et comment.
+
+- **Quatre canaux de contact** : appels, e-mails, devis envoyés, messages envoyés.
+- **Prises de contact par jour.**
+- **Où l'on clique sur le téléphone** et **où l'on clique sur « Demander un devis »** : en-tête, menu, contenu, pied de page. Ces visuels indiquent quels emplacements font agir les visiteurs.
+- **Devis par type de client** : particulier ou professionnel.
+- **Lieux d'intervention** demandés : Libreville, Akanda, Owendo, Ntoum…
+- **Services** : clics et devis par service (installation de climatisation, dépannage, entretien, chambres froides…).
+- **Dernières demandes de devis** : date, service, type de client, lieu. Le nom et les coordonnées du client n'y figurent jamais : ils arrivent par e-mail.
 
 ### 3. Contenu et audience
 
-La page éditoriale : ce que les visiteurs lisent.
+![Maquette de la page Contenu et audience](docs/images/page3-contenu-audience.png)
 
-- **Pages les plus consultées**, avec le temps moyen passé et la profondeur de défilement.
-- Pages d'arrivée les plus fréquentes.
-- Navigateurs et systèmes utilisés.
+La page éditoriale : ce que les visiteurs lisent, et quand.
 
-### Commun à toutes les pages
-
-- Sélecteur de période.
-- Filtre « sans visites éclair », activé par défaut.
-- Thème aux couleurs de Profec : police Montserrat, bleu `#2290D0`, rouge `#D11F3B`, texte `#1F2937`, fond `#F4F5F7`, bandeau en dégradé avec le logo.
-- Envoi automatique du rapport par e-mail à la direction.
+- **Indicateurs** : pages vues, pages par visite, temps moyen par page, défilement moyen.
+- **Pages consultées** : vues, temps moyen et défilement pour chaque page.
+- **Pages d'arrivée** : par où les visiteurs entrent sur le site.
+- **Heures de visite** : répartition sur 24 heures, à l'heure de Libreville, pour savoir quand publier ou être joignable.
+- **Navigateurs.**
+- **Liens vers d'autres sites** : clics vers Facebook, WhatsApp et Instagram.
 
 ## Indicateurs et champs calculés
 
