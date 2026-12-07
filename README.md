@@ -4,6 +4,8 @@ Tableau de bord **Looker Studio** qui mesure l'activité du site vitrine de Prof
 
 Le tableau de bord est la dernière brique d'une chaîne de données complète, construite de la collecte jusqu'à la visualisation, dans le respect du consentement des visiteurs.
 
+Lien vers le tableau de bord : https://datastudio.google.com/reporting/6f9ae131-fb82-4eea-b74c-cdb3bdf8c5f7/page/T5iBG/edit
+
 ---
 
 ## Sommaire
