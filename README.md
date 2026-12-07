@@ -4,8 +4,6 @@ Tableau de bord **Looker Studio** qui mesure l'activité du site vitrine de Prof
 
 Le tableau de bord est la dernière brique d'une chaîne de données complète, construite de la collecte jusqu'à la visualisation, dans le respect du consentement des visiteurs.
 
-![Vue d'ensemble du rapport](docs/images/vue-ensemble.png)
-
 ---
 
 ## Sommaire
